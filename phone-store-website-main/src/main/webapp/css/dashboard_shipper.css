@@ -1,0 +1,246 @@
+/*
+    Created on : Oct 22, 2025
+    Updated Fix: Dec 08, 2025
+    Description: Shipper Dashboard - Functional Colors (Red Logout, Dark Text)
+    Primary Color: #72AEC8 (Action/Brand)
+    Danger Color: #dc3545 (Logout)
+    Text Color: #344767 (Readability)
+*/
+
+/* --- 1. IMPORT FONTS --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700&display=swap');
+
+/* --- 2. GLOBAL STYLES --- */
+body {
+    background-color: #f2f4f6;
+    font-family: 'Inter', sans-serif;
+    color: #344767;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .card-title {
+    font-family: 'Poppins', sans-serif;
+    color: #212529;
+}
+
+/* --- 3. WRAPPER & SIDEBAR --- */
+#wrapper {
+    display: flex;
+    width: 100%;
+    align-items: stretch;
+    transition: all 0.3s ease-in-out;
+}
+
+.sidebar {
+    min-width: 200px;
+    max-width: 200px;
+    min-height: 100vh;
+    background-color: #fff;
+    border-right: 1px solid #e3e8f0;
+    transition: margin-left 0.35s ease-in-out;
+    z-index: 1000;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.03);
+}
+
+#wrapper.toggled .sidebar {
+    margin-left: -200px;
+}
+
+/* --- 4. SIDEBAR MENU --- */
+.sidebar-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid #e3e8f0;
+    white-space: nowrap;
+}
+
+.sidebar-header .text-primary {
+    color: #72AEC8 !important;
+    font-weight: 700;
+}
+
+.sidebar .list-unstyled {
+    padding: 1rem 0.75rem !important;
+}
+
+.sidebar a {
+    color: #67748e;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.sidebar a:hover {
+    background-color: #f8f9fa;
+    color: #212529;
+}
+
+.sidebar a.active {
+    background-color: #72AEC8;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(114, 174, 200, 0.3);
+}
+
+.sidebar a i {
+    font-size: 1.2rem;
+    margin-right: 0.8rem;
+    width: 20px;
+    text-align: center;
+}
+
+/* --- 5. PAGE CONTENT --- */
+.page-content {
+    width: 100%;
+    background-color: #f2f4f6;
+}
+
+/* --- 6. NAVBAR --- */
+.navbar.bg-white {
+    background-color: #fff !important;
+    border-bottom: 1px solid #e3e8f0;
+    padding: 0.8rem 1rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+#menu-toggle {
+    border-color: #d1d9e6;
+    color: #495057;
+    cursor: pointer;
+}
+
+#menu-toggle:hover {
+    background-color: #72AEC8;
+    color: #fff;
+    border-color: #72AEC8;
+}
+
+/* --- 7. ORDER CARD --- */
+.order-card-wrapper {
+    padding-bottom: 1.5rem;
+}
+
+.order-card {
+    border: none;
+    border-radius: 12px;
+    background-color: #fff;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.order-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.order-card .card-header {
+    border-bottom: 1px solid #f2f2f2;
+    padding: 1rem 1.25rem;
+    background: #fff;
+}
+
+.order-card .card-header h5 {
+    color: #212529;
+    font-weight: 600;
+}
+
+.order-card .card-body {
+    padding: 1.25rem;
+    flex-grow: 1;
+}
+
+.order-card .card-body p {
+    color: #67748e;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.order-card .card-body p i {
+    margin-right: 12px;
+    width: 20px;
+    color: #72AEC8;
+}
+
+.order-card .card-footer {
+    border-top: 1px solid #f2f2f2;
+    padding: 0.75rem 1.25rem;
+    background-color: #fff;
+}
+
+/* --- 8. LOGOUT BUTTON --- */
+.btn-logout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    color: #dc3545;
+    border: 1px solid #f8d7da;
+    border-radius: 8px;
+    padding: 6px 16px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.btn-logout:hover {
+    background-color: #dc3545;
+    color: #fff;
+    border-color: #dc3545;
+    box-shadow: 0 4px 10px rgba(220, 53, 69, 0.3);
+    transform: translateY(-2px);
+}
+
+/* --- 9. ORDER ITEMS --- */
+.order-item {
+    background: #fff;
+    border: 1px solid #e3e8f0;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+}
+
+.order-item:hover {
+    border-color: #72AEC8;
+}
+
+.order-item-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border: 1px solid #dcdcdc;
+    border-radius: 6px;
+}
+
+/* --- 10. RESPONSIVE --- */
+@media (max-width: 768px) {
+    #wrapper .sidebar {
+        margin-left: -200px;
+        position: absolute;
+        height: 100%;
+        box-shadow: 5px 0 15px rgba(0,0,0,0.1);
+    }
+
+    #wrapper.toggled .sidebar {
+        margin-left: 0;
+    }
+}
+
+/* --- MODAL --- */
+.modal-body {
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.modal .order-item {
+    background: #f9fbfd;
+    border: 1px solid #e3e8f0;
+    border-radius: 8px;
+}

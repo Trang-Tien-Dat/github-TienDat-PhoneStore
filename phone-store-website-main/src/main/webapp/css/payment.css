@@ -1,0 +1,521 @@
+/*
+    Unified Payment Style Sheet
+    Merged & Optimized
+*/
+
+/* =========================================
+   1. BASE & RESET
+   ========================================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #fdfdfd;
+    color: #333;
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto !important; /* Đảm bảo cuộn trang hoạt động */
+}
+
+h1, h2, h3, h4, p {
+    margin: 0;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================================
+   2. LAYOUT & CONTAINER
+   ========================================= */
+.payment-container {
+    max-width: 42rem; /* Khoảng 672px - Kích thước chuẩn đẹp */
+    margin: 2rem auto;
+    background-color: #ffffff;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    position: relative;
+    padding-bottom: 20px;
+}
+
+.payment-main {
+    padding: 1.5rem;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .payment-container {
+        margin: 1rem;
+        width: auto;
+    }
+    .payment-main {
+        padding: 1rem;
+    }
+}
+
+/* =========================================
+   3. HEADER
+   ========================================= */
+.payment-header {
+    padding: 1rem;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    position: relative;
+    justify-content: center;
+}
+
+.header-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #111;
+    text-align: center;
+    width: 100%;
+}
+
+.back-button {
+    position: absolute;
+    left: 1rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #4b5563;
+    display: flex;
+    align-items: center;
+    padding: 5px;
+    transition: color 0.2s;
+}
+
+.back-button:hover {
+    color: #111827;
+}
+
+.back-button svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* =========================================
+   4. PRODUCT LIST
+   ========================================= */
+.product-info-container {
+    background-color: #ffffff;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    padding: 12px;
+}
+
+.product-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.product-image {
+    width: 5rem;
+    height: 5rem;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+}
+
+.product-details {
+    flex: 1;
+}
+
+.product-name {
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 4px;
+    font-size: 0.95rem;
+}
+
+.product-price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.current-price {
+    color: #dc2626; /* Đỏ đậm */
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.original-price {
+    color: #9ca3af;
+    text-decoration: line-through;
+    font-size: 0.85rem;
+}
+
+.product-quantity {
+    color: #4b5563;
+    font-size: 0.9rem;
+}
+
+.product-quantity span {
+    font-weight: 600;
+}
+
+/* =========================================
+   5. SECTIONS & BOXES
+   ========================================= */
+.section-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #374151;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.customer-info-section, 
+.recipient-info-section {
+    margin-top: 1.5rem;
+}
+
+/* Info Box Styles */
+.info-box, 
+.summary-box {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.info-box {
+    background-color: #f9fafb;
+}
+
+.summary-box {
+    background-color: rgba(239, 246, 255, 0.4); /* Xanh rất nhạt */
+    margin-top: 20px;
+    border-color: #bfdbfe;
+}
+
+.info-row, 
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.total-row p:first-child {
+    font-weight: 500;
+    color: #374151;
+}
+
+.total-price {
+    color: #dc2626;
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+/* Customer Inputs */
+.user-info label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: block;
+    font-size: 0.9rem;
+}
+
+.user-info input {
+    width: 100%;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    font-family: inherit;
+    transition: all 0.2s;
+}
+
+.user-info input:focus {
+    border-color: #ff5b77;
+    box-shadow: 0 0 0 3px rgba(255, 91, 119, 0.15);
+    outline: none;
+}
+
+/* =========================================
+   6. ADDRESS MANAGEMENT (List & Selected)
+   ========================================= */
+/* Box hiển thị địa chỉ đã chọn */
+.selected-addr-box {
+    border: 1px solid #72AEC8;
+    background-color: #f8fcfd;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s;
+}
+
+.selected-addr-content {
+    flex: 1;
+    margin-right: 15px;
+    font-size: 0.95rem;
+    color: #333;
+    line-height: 1.5;
+    display: flex;
+    gap: 10px;
+}
+
+.change-addr-btn {
+    color: #007bff;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    padding: 6px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.change-addr-btn:hover {
+    background-color: #e3f2fd;
+}
+
+/* Nút thêm mới trong danh sách */
+.btn-add-new-modal {
+    width: 100%;
+    padding: 12px;
+    border: 2px dashed #ccc;
+    background: #fff;
+    color: #555;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    margin-top: 10px;
+}
+
+.btn-add-new-modal:hover {
+    border-color: #72AEC8;
+    color: #72AEC8;
+    background: #eaf4f7;
+}
+
+/* =========================================
+   7. MAIN ACTION BUTTONS
+   ========================================= */
+#confirm-btn {
+    width: 100%;
+    background-color: #ff5b77; /* Màu hồng chủ đạo */
+    color: white;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-top: 24px;
+    transition: background-color 0.25s;
+    box-shadow: 0 4px 10px rgba(255, 91, 119, 0.3);
+}
+
+#confirm-btn:hover {
+    background-color: #ff2d58;
+}
+
+/* =========================================
+   8. MODAL STYLES (Quan trọng - Đã fix lỗi)
+   ========================================= */
+
+/* Backdrop: Nền đen mờ phủ toàn màn hình */
+.addr-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+    z-index: 9999; /* Luôn nổi trên cùng */
+    
+    display: none !important; /* Mặc định ẩn */
+    
+    align-items: center;
+    justify-content: center;
+}
+
+/* Khi có class .show thì hiện lên */
+.addr-modal-backdrop.show {
+    display: flex !important;
+}
+
+/* Hộp Modal chính */
+.addr-modal {
+    background: #fff;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    position: relative;
+    max-height: 85vh; /* Không quá cao */
+    overflow-y: auto; /* Cho phép cuộn */
+    animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.addr-modal h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    color: #111;
+    text-align: center;
+}
+
+/* Form inputs trong Modal */
+.addr-modal select,
+.addr-modal textarea {
+    width: 100%;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 16px;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.addr-modal select:focus,
+.addr-modal textarea:focus {
+    border-color: #72AEC8;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(114, 174, 200, 0.2);
+}
+
+.addr-modal label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #374151;
+    font-size: 0.9rem;
+}
+
+/* Danh sách địa chỉ trong Modal */
+.addr-list-container {
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+.addr-item-row {
+    padding: 12px 15px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    transition: background 0.2s;
+}
+
+.addr-item-row:hover {
+    background-color: #f9fafb;
+}
+
+.addr-item-row:last-child {
+    border-bottom: none;
+}
+
+.addr-radio {
+    margin-top: 4px;
+    width: 18px;
+    height: 18px;
+    accent-color: #72AEC8;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.addr-item-content {
+    flex: 1;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.tag-default {
+    color: #72AEC8;
+    border: 1px solid #72AEC8;
+    font-size: 0.7rem;
+    padding: 1px 5px;
+    border-radius: 4px;
+    margin-right: 5px;
+    font-weight: 600;
+    vertical-align: middle;
+}
+
+.addr-item-actions {
+    margin-top: 8px;
+    display: flex;
+    gap: 15px;
+}
+
+.addr-action-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-decoration: underline;
+    color: #6b7280;
+}
+
+.addr-action-link:hover {
+    color: #007bff;
+}
+
+.addr-action-link.delete {
+    color: #ef4444;
+}
+
+/* Nút bấm cuối Modal */
+.addr-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.addr-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+    border: none;
+    transition: opacity 0.2s;
+}
+
+.addr-btn:hover {
+    opacity: 0.9;
+}
+
+.addr-btn-cancel {
+    background: #f3f4f6;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+}
+
+.addr-btn-save {
+    background: #72AEC8;
+    color: white;
+    box-shadow: 0 2px 5px rgba(114, 174, 200, 0.4);
+}
